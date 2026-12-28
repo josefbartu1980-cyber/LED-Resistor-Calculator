@@ -4,59 +4,116 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#132e29;font:16px Arial,sans-serif}main,header{max-width:1100px;margin:auto;padding:0 24px}header,.row,button,.brand,nav,.field{display:flex;align-items:center}header,.row{justify-content:space-between}header{height:80px;border-bottom:1px solid #d6dfdb}.brand{font-size:25px;letter-spacing:-1px;font-weight:800;gap:10px}.brand svg{background:#154c40;border-radius:11px;padding:6px;color:#ceff85}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:transparent;gap:8px;justify-content:center;font-size:14px;font-weight:bold;padding:11px;border-radius:10px}button:hover{background:#e2ebe6}button[aria-pressed=true]{background:#164f42;color:white}h1{font-size:clamp(29px,4.6vw,48px);letter-spacing:-.05em;margin:36px 0 24px}nav{gap:6px;background:#e6ebe7;padding:6px;border-radius:15px;margin-bottom:24px}nav button{flex:1;white-space:nowrap;padding:14px 6px}svg{display:block}article{display:grid;grid-template-columns: .92fr 1.08fr;gap:20px}section{border:1px solid #dbe3de;background:white;border-radius:22px;padding:28px;min-width:0}h2{font-size:23px;letter-spacing:-.7px;margin:0}p{color:#546961;line-height:1.55;font-size:15px;margin:10px 0 18px}label{display:block;font-weight:600;font-size:14px;margin:17px 0 7px}.field{border:1px solid #cddbd4;background:#fafbf9;border-radius:11px;height:53px}.field:focus-within{outline:2px solid #319579}input,select{border:none;background:none;padding:0 14px;min-width:0}input{flex:1;width:100%;font:bold 20px monospace;outline:none}select{height:70%;border-left:1px solid #d5ded9;min-width:85px}#panel{background:#0d352e;color:white;border:0;display:flex;flex-direction:column;justify-content:space-between}.tag{font:bold 12px monospace;letter-spacing:1.5px;text-transform:uppercase;color:#b1d4c8}#drawing{background:radial-gradient(#386055 1px,transparent 1px) center/16px 16px;border-radius:12px;margin:14px 0}#drawing svg{width:100%;height:218px}.answer{border-top:1px solid #386055;padding-top:20px}output{display:block;font:bold clamp(32px,4vw,47px) monospace;color:#d0ff8f;margin:6px 0;letter-spacing:-2px;overflow-wrap:anywhere}#extra{font:14px/1.5 monospace;color:#c5ded5}#steps{margin-top:20px}code{display:block;color:#12654e;font:bold 17px/1.6 monospace;overflow-wrap:anywhere}footer{padding:24px 0;color:#62766e;font-size:13px}a{color:inherit}.group{display:flex;gap:4px}.group button{flex:1;background:#edf2ed}#reset{color:#256b56}#remove{color:#99412b}#add{color:#116347}#fields{margin-bottom:10px}
 @media(max-width:850px){nav{display:grid;grid-template-columns:repeat(6,1fr)}nav button{grid-column:span 2;font-size:13px;white-space:normal;padding:10px 2px;gap:4px}nav button:nth-child(n+4){grid-column:span 3}article{grid-template-columns:1fr}section{padding:20px}main,header{padding:0 14px}header{height:62px}h1{margin:23px 0 16px}nav,article{margin-bottom:14px;gap:6px}article{gap:14px}#steps{margin-top:14px}#drawing svg{height:auto}h2{font-size:20px}#reset{padding:8px}nav svg{display:none}}
+nav{display:grid;grid-template-columns:repeat(4,1fr)}nav button:nth-child(n){grid-column:auto}small{font: bold 12px monospace;letter-spacing:0;background:#dcf6c6;color:#184d40;padding:4px 7px;border-radius:6px}
+.tools{gap:12px;margin:16px 0}.tools span,#entries{font-size:14px;line-height:1.55}#save{background:#16604d;color:white;flex:none}#save:disabled{opacity:.5}#history{margin-top:16px}#entries>div{border-top:1px solid #879e9540;padding:13px 0;overflow-wrap:anywhere}#entries{margin-top:14px}#entries b{display:block}#theme{font-size:22px}#drawing [tabindex]{cursor:pointer;fill:transparent;stroke:none}#drawing [tabindex]:hover,#drawing [tabindex]:focus{fill:#bdfa8155;outline:none}.band select{width:100%;border:0}.swatch{width:30px;height:30px;border-radius:50%;margin-left:14px;flex:none;border:1px solid #888}
+.dark{color-scheme:dark;background:#0d1918;color:#edfaf6}.dark section:not(#panel),.dark nav,.dark .field{background:#172a27;border-color:#344b44}.dark p,.dark footer,.dark #reset,.dark #add,.dark #remove,.dark code{color:#b6dfcf}.dark button:not([aria-pressed=true]):hover,.dark .group button[aria-pressed=false],.dark option{background:#28433c}.dark button[aria-pressed=true]{background:#ceff94;color:#14332b}
+@media(max-width:850px){nav{grid-template-columns:repeat(2,1fr)}.tools{align-items:flex-start;flex-direction:column}#save{width:100%}.brand{gap:5px;font-size:20px}header button{padding:9px}#drawing svg{min-height:145px}#history h2{font-size:17px}}
 </style>
-<header><div class="brand"><svg width="37" height="37" viewBox="0 0 28 28"><path d="M1 15H7L11 4L16 24L20 12H27" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>VoltLab</div><div class="row"><button id="cs">CZ</button><button id="en">EN</button></div></header>
+<header><div class="brand"><svg width="37" height="37" viewBox="0 0 28 28"><path d="M1 15H7L11 4L16 24L20 12H27" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>VoltLab <small>2.0</small></div><div class="row"><button id="theme"></button><button id="cs">CZ</button><button id="en">EN</button></div></header>
 <main><h1></h1><nav></nav><article><section><div class="row"><h2 id="name"></h2><button id="reset"></button></div><p id="desc"></p><div id="mode"></div><div id="fields"></div><div class="row" id="more"><button id="add"></button><button id="remove"></button></div></section>
-<section id="panel"><div class="tag" id="caption"></div><div id="drawing"></div><div class="answer" aria-live="polite"><div id="what"></div><output></output><div id="extra"></div></div></section></article>
-<section id="steps"><h2></h2><p></p><code></code></section><footer class="row"><span>VoltLab · MIT</span><a href="https://github.com/josefbartu1980-cyber/LED-Resistor-Calculator">GitHub ↗</a></footer></main>
+<section id="panel"><div class="tag" id="caption"></div><div id="drawing"></div><div class="answer" aria-live="polite"><div id="what"></div><output></output><div id="extra"></div></div></section></article><div class="row tools"><span id="hint"></span><button id="save"></button></div>
+<section id="steps"><h2></h2><p></p><code></code></section><section id="history"><div class="row"><h2></h2><button id="clear"></button></div><div id="entries"></div></section><footer class="row"><span>VoltLab · MIT</span><a href="https://github.com/josefbartu1980-cyber/LED-Resistor-Calculator">GitHub ↗</a></footer></main>
 <script>
 const $=s=>document.querySelector(s),t=(a,b)=>english?b:a;
-let english=false,page=0,mode=2;
-const defaults=()=>[[['3,3','V'],['2','V'],['1','mA']],[['5','V'],['10','mA'],['500','Ω']],[['12','V'],['10','kΩ'],['5','kΩ']],[['100','Ω'],['220','Ω']],[['100','Ω'],['220','Ω']]];
+let english=false,page=0,mode=2,series=false,dark=false,historyList=[];try{dark=localStorage.voltTheme==='dark';historyList=JSON.parse(localStorage.voltHistory||'[]')}catch{}
+const defaults=()=>[[['3,3','V'],['2','V'],['1','mA']],[['5','V'],['10','mA'],['500','Ω']],[['12','V'],['10','kΩ'],['5','kΩ']],[['100','Ω'],['220','Ω']],[['100','Ω'],['220','Ω']],[['10','µF'],['20','µF']],[['12','V'],['250','mA']],[['1',''],['0',''],['2',''],['10','']]];
 let data=defaults();
-const scale={mV:.001,V:1,'µA':1e-6,mA:.001,A:1,'Ω':1,'kΩ':1000,'MΩ':1e6},units=[['mV','V'],['µA','mA','A'],['Ω','kΩ','MΩ']];
+const scale={mV:.001,V:1,'µA':1e-6,mA:.001,A:1,'Ω':1,'kΩ':1000,'MΩ':1e6,pF:1e-12,nF:1e-9,'µF':1e-6,mF:1e-3,F:1},units=[['mV','V'],['µA','mA','A'],['Ω','kΩ','MΩ'],['pF','nF','µF','mF','F']];
 const fmt=n=>Number(n.toPrecision(6)).toString().replace('.',english?'.':',');
 const val=(n,u)=>fmt(n)+' '+u;
 const symbols=['M1 11H7L7 5L16 11L7 17V11M16 5V17M16 11H23M13 5L17 1M18 7L22 3','M3 19H9V17C-2 9 7 3 12 3S26 9 15 17V19H21','M8 1V5M5 5H11V10H5ZM8 10V14H20M8 14V15M5 15H11V21H5ZM8 21V23','M0 12H4M4 9H10V15H4ZM10 12H14M14 9H20V15H14ZM20 12H24','M0 12H4V5H8M8 2H16V8H8ZM16 5H20V19H16M16 16H8V22H16ZM8 19H4V12M20 12H24'];
+function theme(){
+ document.body.classList.toggle('dark',dark);$('#theme').textContent=dark?'☀':'☾';$('#theme').ariaLabel=dark?t('Světlý režim','Light mode'):t('Tmavý režim','Dark mode')
+}
+const paint=['#161819','#824529','#d9372c','#ff8314','#ffdc31','#27a560','#2861ca','#8844b2','#848683','#fff','#ba9542','#c9ced3'];
+const tolerances={1:1,2:2,5:0.5,6:0.25,7:0.1,8:0.05,10:5,11:10};
+function band(i,n){
+ const names=t('Černá Hnědá Červená Oranžová Žlutá Zelená Modrá Fialová Šedá Bílá Zlatá Stříbrná','Black Brown Red Orange Yellow Green Blue Violet Grey White Gold Silver').split(' ');
+ const labels=t(['První číslice','Druhá číslice','Násobitel','Tolerance'],['First digit','Second digit','Multiplier','Tolerance']);
+ return '<label for="i'+i+'">'+labels[i]+'</label><div class="field band"><span class="swatch" style="background:'+paint[n]+'"></span><select id="i'+i+'" onchange="data[7]['+i+'][0]=this.value;this.previousElementSibling.style.background=paint[this.value];calc()">'+names.map((a,j)=>i<2&&(j>9||!j&&!i)||i===3&&!tolerances[j]?'':'<option value="'+j+'" '+(n==j?'selected':'')+'>'+a+' · '+(i===3?'±'+fmt(tolerances[j])+' %':i===2?'×'+fmt(mult(j)):j)+'</option>').join('')+'</select></div>'
+}
+function mult(j){return 10**(j>=10?9-j:j)}
+function colorCalc(){
+ let ids=data[7].map(x=>+x[0]),[a,b,c,d]=ids,num=a*10+b,r=num*mult(c),tol=tolerances[d];
+ $('#drawing').innerHTML='<svg viewBox="0 0 400 205" role="group"><defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#b19667"/><stop offset=".3" stop-color="#fff0bd"/><stop offset="1" stop-color="#c5a475"/></linearGradient></defs><path d="M10 100H390" stroke="#bfcdc7" stroke-width="8"/><rect x="57" y="58" width="286" height="84" rx="28" fill="url(#body)"/>'+[102,152,202,296].map((x,i)=>'<rect x="'+(x-12)+'" y="58" width="24" height="84" fill="'+paint[ids[i]]+'"/><text x="'+x+'" y="173" text-anchor="middle" fill="#dcff9d" font-size="16">'+[a,b,'×'+fmt(mult(c)),'±'+fmt(tol)+'%'][i]+'</text>').join('')+'</svg>';
+ $('#save').disabled=false;$('#what').textContent=t('Jmenovitý odpor','Nominal resistance');
+ $('output').textContent=val(r,'Ω')+' ±'+fmt(tol)+'%';$('#extra').textContent=val(r*(1-tol/100),'Ω')+' – '+val(r*(1+tol/100),'Ω');
+ $('code').textContent='R = '+num+' × '+fmt(mult(c))+' Ω = '+val(r,'Ω');hotspots()
+}
+function hotspots(){
+ let n=data[page].length,pts=page===7?[102,152,202,296].map(x=>[x,100]):page>=3&&page<=5?data[page].map((_,i)=>[page===3||page===5&&series?20+(i+.5)*360/n:50+i*300/(n-1),100]):page===0?[[83,100],[254,132],[170,30]]:page===2?[[83,100],[245,62],[245,135]]:[[83,100],[165,30],[245,100]];
+ let svg=$('#drawing svg');svg.setAttribute('role','group');
+ let k=0;
+ pts.forEach(([x,y],i)=>{
+ let input=$('#i'+i);if(!input)return;
+ let el=document.createElementNS('http://www.w3.org/2000/svg','rect');
+ for(let [key,value] of Object.entries({x:x-24,y:y-30,width:48,height:60,rx:9,tabindex:0,role:'button','aria-label':input.labels[0].textContent}))el.setAttribute(key,value);
+ el.onclick=()=>{input.focus();if(input.select)input.select();else try{input.showPicker()}catch{}};
+ el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.onclick()}};
+ svg.append(el);k++
+ });
+ if(page===0)svg.insertAdjacentHTML('beforeend','<text pointer-events="none" x="170" y="22" fill="#d0ff8f" font-size="16">I →</text>')
+}
+function showHistory(){
+ $('#history h2').textContent=t('Historie výpočtů','Saved calculations');$('#clear').textContent=t('Smazat vše','Clear all');$('#clear').disabled=!historyList.length;
+ $('#entries').textContent=historyList.length?'':t('Zde najdeš až 20 uložených výpočtů v tomto prohlížeči.','Save up to 20 results here in this browser.');
+ for(let [name,result,formula] of historyList){
+ let line=document.createElement('div'),b=document.createElement('b');b.textContent=name+' · '+result;line.append(b,formula);$('#entries').append(line)
+ }
+}
+function persist(){
+ showHistory();try{localStorage.voltHistory=JSON.stringify(historyList)}catch{$('#entries').prepend(t('Historie je dostupná jen do zavření stránky.','History is available for this session only.'))}
+}
+$('#save').onclick=()=>{
+ historyList.unshift([$('#name').textContent,$('output').textContent,$('code').textContent]);historyList=historyList.slice(0,20);persist();$('#save').textContent=t('✓ Uloženo','✓ Saved');$('#save').disabled=true
+};
+$('#clear').onclick=()=>{if(confirm(t('Smazat všechny uložené výpočty?','Delete all saved results?'))){historyList=[];persist();calc()}};
+
 function render(){
+ theme();
  document.documentElement.lang=english?'en':'cs';
- const names=t(['LED rezistor','Ohmův zákon','Dělič napětí','Sériové zapojení','Paralelní zapojení'],['LED resistor','Ohm’s law','Voltage divider','Series resistors','Parallel resistors']);
+ const names=t(['LED rezistor','Ohmův zákon','Dělič napětí','Sériové zapojení','Paralelní zapojení','Kondenzátory','Výkon','Barvy rezistoru'],['LED resistor','Ohm’s law','Voltage divider','Series resistors','Parallel resistors','Capacitors','Power','Resistor bands']);
  $('h1').textContent=document.title=t('Elektro kalkulačky','Circuit calculators');
  $('#cs').ariaPressed=!english;$('#en').ariaPressed=english;
- $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(page===i)+'" onclick="page='+i+';render()"><svg width="22" height="22" viewBox="0 0 24 24"><path d="'+symbols[i]+'" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'+n+'</button>').join('');
+ $('nav').innerHTML=names.map((n,i)=>'<button aria-pressed="'+(page===i)+'" onclick="page='+i+';render()"><svg width="22" height="22" viewBox="0 0 24 24"><path d="'+(symbols[i]||['M1 12H9M9 4V20M15 4V20M15 12H23','M14 2L5 14H12L10 22L20 9H13Z','M1 12H4M4 6H20V18H4ZM9 6V18M12 6V18M17 6V18M20 12H23'][i-5])+'" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'+n+'</button>').join('');
  $('#name').textContent=names[page];$('#reset').textContent=t('↺ Obnovit','↺ Reset');
- $('#desc').textContent=t(['Spočítej předřadný odpor pro jednu LED.','Vyber veličinu, kterou chceš vypočítat.','Zjisti napětí na R₂ bez připojené zátěže.','Sečti odpory zapojené za sebou.','Spočítej odpor paralelních větví.'],['Find the series resistance for one LED.','Select the value to calculate.','Find the voltage across R₂ without a load.','Add the resistances in a series circuit.','Find the equivalent resistance of parallel branches.'])[page];
+ $('#desc').textContent=t(['Spočítej předřadný odpor pro jednu LED.','Vyber veličinu, kterou chceš vypočítat.','Zjisti napětí na R₂ bez připojené zátěže.','Sečti odpory zapojené za sebou.','Spočítej odpor paralelních větví.','Vyber zapojení a zadej kapacity.','Zadej stejnosměrné napětí a proud.','Čti čtyři proužky od konce opačného k toleranci.'],['Find the series resistance for one LED.','Select the value to calculate.','Find the voltage across R₂ without a load.','Add the resistances in a series circuit.','Find the equivalent resistance of parallel branches.','Select the circuit and enter capacitances.','Enter DC voltage and current.','Read four bands starting opposite the tolerance band.'])[page];
  $('#mode').innerHTML=page===1?'<div class="group">'+t(['Napětí','Proud','Odpor'],['Voltage','Current','Resistance']).map((v,i)=>'<button aria-pressed="'+(i===mode)+'" onclick="mode='+i+';render()">'+v+'</button>').join('')+'</div>':'';
+ if(page===5)$('#mode').innerHTML='<div class="group">'+t(['Paralelně','Sériově'],['Parallel','Series']).map((l,i)=>'<button aria-pressed="'+(series===!!i)+'" onclick="series='+!!i+';render()">'+l+'</button>').join('')+'</div>';
  let labels=[[t('Napájecí napětí','Supply voltage')+' U',t('Napětí LED','LED forward voltage')+' Uꜰ',t('Proud LED','LED current')+' I'],t(['Napětí U','Proud I','Odpor R'],['Voltage U','Current I','Resistance R']),[t('Vstupní napětí','Input voltage')+' U', 'R₁','R₂']][page];
  $('#fields').innerHTML=data[page].map(([n,u],i)=>{
  if(page===1&&i===mode)return '';
- let label=labels?labels[i]:'R'+(i+1);
+ if(page===7)return band(i,n);
+ let label=page===6?t(['Napětí U','Proud I'],['Voltage U','Current I'])[i]:labels?labels[i]:(page===5?'C':'R')+(i+1);
  return '<label for="i'+i+'">'+label+'</label><div class="field"><input autocomplete="off" inputmode="decimal" id="i'+i+'" oninput="data[page]['+i+'][0]=this.value;calc()"><select aria-label="'+label+' '+t('jednotka','unit')+'" onchange="data[page]['+i+'][1]=this.value;calc()">'+units.find(arr=>arr.includes(u)).map(x=>'<option '+(x===u?'selected':'')+'>'+x+'</option>').join('')+'</select></div>'}).join('');
  data[page].forEach(([n],i)=>{if($('#i'+i))$('#i'+i).value=n});
- $('#more').style.display=page>2?'flex':'none';$('#add').textContent=t('+ Přidat odpor','+ Add resistor');$('#remove').textContent=t('− Odebrat','− Remove');
+ $('#more').style.display=page>2&&page<6?'flex':'none';$('#add').textContent=t('+ Přidat','+ Add');$('#remove').textContent=t('− Odebrat','− Remove');
  $('#add').hidden=data[page].length>=6;$('#remove').hidden=data[page].length<=2;
  $('#add').style.display=$('#add').hidden?'none':'flex';$('#remove').style.display=$('#remove').hidden?'none':'flex';
  $('#caption').textContent=t('Schéma zapojení','Circuit diagram');$('#steps h2').textContent=t('Postup výpočtu','Calculation');
- $('#steps p').textContent=t(['Od napájecího napětí odečti napětí LED a rozdíl vyděl proudem v ampérech. Výsledek platí pro ideální hodnoty součástek.','Napětí je součin proudu a odporu. Pro výpočet proudu nebo odporu použij dělení.','Oběma rezistory protéká stejný proud. Výstupní napětí odpovídá podílu R₂ na celkovém odporu krát vstupní napětí.','Všemi rezistory teče stejný proud. Po převodu na ohmy jejich odpory sečti.','Sečti převrácené hodnoty odporů v ohmech a výsledek znovu převrať.'],['Subtract the LED forward voltage from the supply voltage and divide by current in amperes. This assumes ideal component values.','Voltage equals current times resistance. Divide to solve for current or resistance.','The same current flows through both resistors. Multiply the input voltage by the fraction of total resistance contributed by R₂.','All resistors carry the same current. Convert to ohms and add the values.','Add the reciprocals of the resistances in ohms and invert the sum.'])[page];calc()
+ $('#steps p').textContent=t(['Od napájecího napětí odečti napětí LED a rozdíl vyděl proudem v ampérech. Výsledek platí pro ideální hodnoty součástek.','Napětí je součin proudu a odporu. Pro výpočet proudu nebo odporu použij dělení.','Oběma rezistory protéká stejný proud. Výstupní napětí odpovídá podílu R₂ na celkovém odporu krát vstupní napětí.','Všemi rezistory teče stejný proud. Po převodu na ohmy jejich odpory sečti.','Sečti převrácené hodnoty odporů v ohmech a výsledek znovu převrať.',series?'U sériového zapojení sečti převrácené hodnoty kapacit a součet převrať.':'Paralelně zapojené kapacity po převodu na stejné jednotky sečti.','Stejnosměrný výkon ve wattech získáš vynásobením napětí ve voltech a proudu v ampérech.','První dva proužky tvoří číslo. Třetí určuje násobek a čtvrtý povolenou odchylku.'],['Subtract the LED forward voltage from the supply voltage and divide by current in amperes. This assumes ideal component values.','Voltage equals current times resistance. Divide to solve for current or resistance.','The same current flows through both resistors. Multiply the input voltage by the fraction of total resistance contributed by R₂.','All resistors carry the same current. Convert to ohms and add the values.','Add the reciprocals of the resistances in ohms and invert the sum.',series?'Add the reciprocals of the capacitances and invert the sum.':'Convert to matching units and add capacitances in parallel.','Multiply DC voltage in volts by current in amperes to obtain watts.','The first two bands give the digits, the third the multiplier and the fourth the tolerance.'])[page];showHistory();calc()
 }
 function draw(v){
 let s='',line=d=>s+='<path d="'+d+'"/>',txt=(x,y,a)=>s+='<text x="'+x+'" y="'+y+'" text-anchor="middle" stroke="none" fill="#d0ff8f" font-family="monospace" font-size="16">'+a+'</text>';
-if(page<3){
+if(page<3||page===6){
  line('M92 93V30H245V44M92 107V172H245V158M71 93H113M81 107H103');
  txt(52,106,'U');txt(69,81,'+');
- if(page===1){line('M245 44V70M232 70H258V130H232ZM245 130V158M130 30H180L172 24M180 30L172 36');txt(155,20,'I');txt(285,104,'R')}
+ if(page===1||page===6){line('M245 44V70M232 70H258V130H232ZM245 130V158M130 30H180L172 24M180 30L172 36');txt(155,20,'I');txt(285,104,'R')}
  else{line('M233 44H257V82H233ZM245 82V114');txt(287,68,page?'R₁':'R');
  if(page===2){line('M233 114H257V158H233ZM245 98H338');txt(287,142,'R₂');txt(333,86,'U₂')}
  else{line('M227 114H263L245 145ZM226 145H264M245 145V158M268 122L286 104H278M286 104V112M275 136L293 118H285M293 118V126');txt(310,152,'LED')}}
  txt(185,195,'0 V')
 }else{
  let n=v.length;
- if(page===3){let w=360/n;for(let i=0;i<n;i++){let x=20+i*w;line('M'+x+' 100h'+(w/2-19)+'m0 -11h38v22h-38zm38 11h'+(w/2-19));txt(x+w/2,75,'R'+(i+1))}}
- else{line('M20 40H380M20 160H380');for(let i=0;i<n;i++){let x=50+i*300/(n-1);line('M'+x+' 40v34m-10 0h20v52h-20zm10 52v34');txt(x,28,'R'+(i+1))}}
+ if(page===3||page===5&&series){let w=360/n;for(let i=0;i<n;i++){let x=20+i*w;if(page===5)line('M'+x+' 100h'+(w/2-6)+'m0 -21v42m12 -42v42m0 -21h'+(w/2-6));else line('M'+x+' 100h'+(w/2-19)+'m0 -11h38v22h-38zm38 11h'+(w/2-19));txt(x+w/2,75,(page===5?'C':'R')+(i+1))}}
+ else{line('M20 40H380M20 160H380');for(let i=0;i<n;i++){let x=50+i*300/(n-1);if(page===5)line('M'+x+' 40v54m-20 0h40m-40 12h40m-20 0v54');else line('M'+x+' 40v34m-10 0h20v52h-20zm10 52v34');txt(x,28,(page===5?'C':'R')+(i+1))}}
 }
 $('#drawing').innerHTML='<svg viewBox="0 0 400 205" role="img" aria-label="'+$('#name').textContent+'"><g fill="none" stroke="#dcf6ec" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">'+s+'</g></svg>'
 }
 function calc(){
+ $('#hint').textContent=t('Klepnutím na schéma vybereš vstup.','Tap the diagram to select an input.');
+ $('#save').textContent=t('＋ Uložit výpočet','＋ Save result');
+ if(page===7)return colorCalc();
 const v=data[page].map(([x,u])=>/^\d*([.,]\d+)?$/.test(x.trim())?Number(x.trim().replace(',','.'))*scale[u]:NaN);
 draw(v);
 let [a,b,c]=v,y,f,unit='Ω',extra='',error=v.some((x,i)=>!(page===1&&mode===i)&&(!(x>0)||!isFinite(x)))?t('Zadej kladná čísla.','Enter positive numbers.'):'';
@@ -66,8 +123,17 @@ if(page===1){label=t(['Napětí','Proud','Odpor'],['Voltage','Current','Resistan
 if(page===2){label=t('Výstupní napětí','Output voltage')+' U₂';unit='V';y=a*c/(b+c);f='U₂ = U × R₂ / (R₁ + R₂) = '+fmt(a)+' × '+fmt(c)+' / ('+fmt(b)+' + '+fmt(c)+')';extra='I ≈ '+val(1000*a/(b+c),'mA')}
 if(page===3){y=v.reduce((x,z)=>x+z);f='R = '+v.map(fmt).join(' + ')}
 if(page===4){y=1/v.reduce((x,z)=>x+1/z,0);f='R = 1 / ('+v.map(x=>'1/'+fmt(x)).join(' + ')+')'}
-if(!error&&(!(y>0)||!isFinite(y)||/Infinity|NaN/.test(extra)))error=t('Hodnota mimo rozsah.','Value out of range.');
-$('#what').textContent=label;$('output').textContent=error?'—':val(y,unit);$('#extra').textContent=error||extra||'R ≈ '+val(y/1000,'kΩ');$('code').textContent=error?'':f+' ≈ '+val(y,unit)
+if(page===5){
+ label=t('Výsledná kapacita','Equivalent capacitance');
+ let factor=data[5][0][1];unit=factor;
+ let values=v.map(x=>x/scale[factor]);
+ y=series?1/values.reduce((a,x)=>a+1/x,0):values.reduce((a,x)=>a+x);
+ f='C ('+unit+') = '+(series?'1 / ('+values.map(x=>'1/'+fmt(x)).join(' + ')+')':values.map(fmt).join(' + '));extra=series?t('Sériově','Series'):t('Paralelně','Parallel')
 }
-$('#cs').onclick=()=>{english=false;render()};$('#en').onclick=()=>{english=true;render()};$('#reset').onclick=()=>{data[page]=defaults()[page];render()};$('#add').onclick=()=>{data[page].push(['100','Ω']);render()};$('#remove').onclick=()=>{data[page].pop();render()};render()
+if(page===6){label=t('Elektrický výkon','Electric power');unit='W';y=a*b;f='P = U × I = '+fmt(a)+' × '+fmt(b);extra=val(y*1000,'mW')}
+$('#save').disabled=!!error;
+if(!error&&(!(y>0)||!isFinite(y)||/Infinity|NaN/.test(extra)))error=t('Hodnota mimo rozsah.','Value out of range.');
+$('#save').disabled=!!error;hotspots();$('#what').textContent=label;$('output').textContent=error?'—':val(y,unit);$('#extra').textContent=error||extra||'R ≈ '+val(y/1000,'kΩ');$('code').textContent=error?'':f+' ≈ '+val(y,unit)
+}
+$('#theme').onclick=()=>{dark=!dark;theme();try{localStorage.voltTheme=dark?'dark':'light'}catch{}};$('#cs').onclick=()=>{english=false;render()};$('#en').onclick=()=>{english=true;render()};$('#reset').onclick=()=>{data[page]=defaults()[page];if(page===5)series=false;render()};$('#add').onclick=()=>{data[page].push(page===5?['10','µF']:['100','Ω']);render()};$('#remove').onclick=()=>{data[page].pop();render()};render()
 </script></html>
